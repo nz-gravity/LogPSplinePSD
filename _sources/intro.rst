@@ -69,7 +69,13 @@ with a discrete penalty*. `arXiv:1905.01832 <https://arxiv.org/abs/1905.01832>`_
 Vajpeyi, A., Meyer, R., Maturana-Russel, P., & Liu, J. (2026).
 *Multivariate Bayesian P-spline estimation of spectral density matrices,
 with application to LISA TDI noise*.
+Physical Review D, 114, 096026.
+`DOI:10.1103/76kf-nqbv <https://doi.org/10.1103/76kf-nqbv>`_.
 `arXiv:2607.04833 <https://arxiv.org/abs/2607.04833>`_.
-`DOI:10.48550/arXiv.2607.04833 <https://doi.org/10.48550/arXiv.2607.04833>`_.
+
+Vajpeyi, A., Mentasti, G., Burke, O., Meyer, R., Maturana-Russel, P., & Baghi, Q. (2026).
+*Bayesian Time-Varying Spectral Estimation for LISA with P-Splines*.
+`arXiv:2611.19293 <https://arxiv.org/abs/2611.19293>`_.
+`DOI:10.48550/arXiv.2611.19293 <https://doi.org/10.48550/arXiv.2611.19293>`_.
 
 Download the `BibTeX citation <https://github.com/nz-gravity/LogPSplinePSD/blob/main/CITATION.bib>`_.

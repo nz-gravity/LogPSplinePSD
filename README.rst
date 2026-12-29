@@ -32,6 +32,17 @@ For package use:
 
    python -m pip install LogPSplinePSD
 
+For the optional time-varying Meyer WDM adapter (``wdm-transform`` 1.x):
+
+.. code-block:: bash
+
+   python -m pip install 'LogPSplinePSD[wdm]'
+
+WDM 1.x uses energy-preserving coefficients, unlike the legacy raw 0.6
+Meyer convention. Recompute cached WDM powers and convert any fixed
+reference/truth into the new coefficient-variance units. See the
+`power reference guide <https://nz-gravity.github.io/LogPSplinePSD/power-reference.html>`_.
+
 Five-Minute Example
 -------------------
 

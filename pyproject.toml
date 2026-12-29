@@ -46,7 +46,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-wdm = ["wdm-transform>=0.5.0"]
+wdm = ["wdm-transform>=1.0.0,<2"]
 typecheck = [
     "beartype>=0.22.9",
 ]

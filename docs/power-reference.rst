@@ -48,9 +48,40 @@ free log-P-spline surface, or pass an explicit ``LogPSpline`` or
 ``ANOVALogPSpline`` model when its basis or decomposition needs to be set by
 the caller.
 
-The WDM adapter returns coefficient-variance powers, not PSD per Hz. Convert
+WDM 1.x convention
+~~~~~~~~~~~~~~~~~~
+
+Install the optional adapter with ``pip install 'LogPSplinePSD[wdm]'``.
+``wdm_periodogram`` uses the energy-preserving Meyer transform in
+``wdm-transform>=1.0.0,<2``. For a complete untrimmed grid, summed power
+equals time-domain squared amplitude and the total count equals the record
+length. Unit-variance white noise has expected power one at each observed
+coefficient, not record length.
+
+The adapter unpacks the physical frequency grid (including separate DC and
+Nyquist columns). Both endpoints are observed only at even original time
+indices, including after trimming. A structural zero has count zero;
+a genuinely measured coefficient of value zero has count one.
+The default trims one time row at each end and both frequency endpoints.
+
+The adapter returns coefficient-variance powers, not PSD per Hz. Convert
 the supplied reference and truth to those same units before calling ``fit``;
 the package does not infer a transform calibration from an analytic PSD.
+The legacy raw Meyer powers from wdm-transform 0.6 are larger by record
+length on the interior. Recompute cached powers, counts, and references
+rather than mixing stored legacy arrays with these results. The adapter
+records the new convention as ``WDM Meyer v1 coefficient variance`` in
+the saved units. Older fixed-version reproduction environments should
+remain unchanged.
+
+With default interior-only trimming, adaptive partitions retain ordinary
+time pooling and still split at real data gaps and mask changes. If DC or
+Nyquist is retained, ``select_power_partition(..., counts=data.counts)``
+conservatively splits at every alternating observation-mask change.
+For a known gap-free record, an explicit ``PowerPartition`` can pool
+these cells while preserving summed powers/counts; for missing data,
+keep separate boundaries at genuine gaps. Do not discard the count mask
+to make pooling faster.
 
 ANOVA corrections
 ~~~~~~~~~~~~~~~~~
